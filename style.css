@@ -1,0 +1,508 @@
+/* Coloque os arquivos da Neue Montreal em /fonts. Sem eles, entra o fallback. */
+@font-face {
+    font-family: "Neue Montreal";
+    font-weight: 300;
+    font-display: swap;
+    src: local("Neue Montreal Light"), url("fonts/NeueMontreal-Light.woff2") format("woff2")
+}
+
+@font-face {
+    font-family: "Neue Montreal";
+    font-weight: 400;
+    font-display: swap;
+    src: local("Neue Montreal Regular"), url("fonts/NeueMontreal-Regular.woff2") format("woff2")
+}
+
+@font-face {
+    font-family: "Neue Montreal";
+    font-weight: 500;
+    font-display: swap;
+    src: local("Neue Montreal Medium"), url("fonts/NeueMontreal-Medium.woff2") format("woff2")
+}
+
+@font-face {
+    font-family: "Neue Montreal";
+    font-weight: 700;
+    font-display: swap;
+    src: local("Neue Montreal Bold"), url("fonts/NeueMontreal-Bold.woff2") format("woff2")
+}
+
+:root {
+    --bg: #000;
+    --g1: radial-gradient(circle at 76% 34%, #3a0f0a 0, #250a06 20%, rgba(20, 6, 4, 0) 56%);
+    --g2: linear-gradient(90deg, #000 0%, #020101 30%, #110503 66%, #1c0704 100%);
+    --fg: #fff;
+    --ease: cubic-bezier(.25, .46, .45, .94);
+    --font: "Neue Montreal", "Helvetica Neue", "Inter", sans-serif;
+    --gap: clamp(8px, 1.6vmin, 16px);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html,
+body {
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-weight: 400
+}
+
+body {
+    padding: calc(var(--gap) + env(safe-area-inset-top, 0px)) calc(var(--gap) + env(safe-area-inset-right, 0px)) calc(var(--gap) + env(safe-area-inset-bottom, 0px)) calc(var(--gap) + env(safe-area-inset-left, 0px))
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+.frame {
+    position: relative;
+    height: 100%;
+    border: 1px solid #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    isolation: isolate
+}
+
+/* Fundo degradê: só ele se move */
+.frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--g1), var(--g2);
+    background-size: 130% 100%, 130% 100%;
+    background-repeat: no-repeat;
+    animation: drift 28s ease-in-out infinite alternate
+}
+
+@keyframes drift {
+    from {
+        background-position: 0% 0, 0% 0
+    }
+
+    to {
+        background-position: 100% 0, 100% 0
+    }
+}
+
+header {
+    text-align: center;
+    padding: clamp(6px, 1.4vh, 14px) 12px 0
+}
+
+h1 {
+    font-weight: 300;
+    font-size: clamp(2.2rem, 7.2vw, 5.4rem);
+    letter-spacing: .04em;
+    line-height: 1.05
+}
+
+.sub {
+    font-weight: 400;
+    font-size: clamp(.75rem, 1.15vw, 1.05rem);
+    margin-top: .3em
+}
+
+.layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: clamp(150px, 22vw, 300px) 1fr;
+    padding: clamp(16px, 4vh, 48px) clamp(14px, 3vw, 48px) clamp(14px, 3vh, 36px)
+}
+
+nav {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 2.2vh, 22px);
+    align-items: flex-start;
+    padding-left: clamp(0px, 1vw, 16px)
+}
+
+nav a {
+    font-weight: 500;
+    font-size: clamp(.95rem, 1.45vw, 1.3rem);
+    letter-spacing: .06em;
+    transform-origin: left center;
+    transition: transform .35s var(--ease), opacity .35s var(--ease)
+}
+
+nav a:hover,
+nav a:focus-visible {
+    font-weight: 700;
+    transform: scale(1.14);
+    animation: fs .35s var(--ease)
+}
+
+nav a[aria-current="page"] {
+    font-weight: 700;
+    transform: scale(1.14)
+}
+
+@keyframes fs {
+    from {
+        opacity: .55;
+        transform: scale(.95)
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.14)
+    }
+}
+
+.stage {
+    position: relative;
+    min-height: 0;
+    display: grid
+}
+
+.pane {
+    grid-area: 1/1;
+    grid-area: 1/1;
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .4s var(--ease), visibility 0s .4s
+}
+
+.pane::-webkit-scrollbar {
+    display: none
+}
+
+.pane.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .4s var(--ease), visibility 0s
+}
+
+/* Home */
+#home {
+    display: flex;
+    justify-content: flex-end
+}
+
+#home p {
+    width: min(100%, clamp(280px, 27vw, 420px));
+    text-align: justify;
+    font-size: clamp(.78rem, 1.02vw, 1.02rem);
+    line-height: 1.4
+}
+
+/* Projetos */
+#projetos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: clamp(14px, 3vh, 28px)
+}
+
+.proj {
+    display: block;
+    text-align: right
+}
+
+.proj .row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5em;
+    transform-origin: right center;
+    transition: transform .4s var(--ease)
+}
+
+.proj .t {
+    font-weight: 300;
+    font-size: clamp(1.5rem, 3.1vw, 2.6rem);
+    letter-spacing: .04em;
+    line-height: 1.1
+}
+
+.proj .d {
+    display: block;
+    font-size: clamp(.75rem, 1.05vw, 1rem);
+    margin-top: .2em
+}
+
+.mark {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: .9em;
+    height: .9em;
+    font-size: clamp(1.5rem, 3.1vw, 2.6rem);
+    font-weight: 300
+}
+
+.mark>* {
+    grid-area: 1/1;
+    transition: opacity .35s var(--ease), transform .35s var(--ease)
+}
+
+.mark .dash {
+    font-size: 1em;
+    line-height: 1
+}
+
+.cross-icon {
+    width: .85em;
+    height: .85em;
+    opacity: 0;
+    transform: scale(.95)
+}
+
+.proj:hover .row,
+.proj:focus-visible .row {
+    transform: scale(1.07)
+}
+
+.proj:hover .dash,
+.proj:focus-visible .dash {
+    opacity: 0
+}
+
+.proj:hover .cross-icon,
+.proj:focus-visible .cross-icon {
+    opacity: 1;
+    transform: scale(1)
+}
+
+/* Informações */
+#informacoes {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: clamp(150px, 31vh, 300px) 0 0 clamp(360px, 34vw, 520px);
+    gap: clamp(18px, 4vh, 40px)
+}
+
+.info {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding-left: clamp(32px, 4.4vw, 72px);
+    font-size: clamp(1rem, 1.5vw, 1.35rem)
+}
+
+.info .cross-icon {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    margin-top: calc(-.5 * clamp(12px, 1.4vw, 18px));
+    width: clamp(12px, 1.4vw, 18px);
+    height: clamp(12px, 1.4vw, 18px);
+    transition: opacity .35s var(--ease), transform .35s var(--ease)
+}
+
+.info:hover .cross-icon,
+.info:focus-visible .cross-icon {
+    opacity: 1;
+    transform: scale(1)
+}
+
+/* Contato */
+#contato {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: .4em
+}
+
+.mail {
+    font-size: clamp(.9rem, 1.5vw, 1.35rem);
+    transition: opacity .35s var(--ease), transform .35s var(--ease);
+    transform-origin: right center
+}
+
+.mail:hover {
+    transform: scale(1.04)
+}
+
+.copy {
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    font-size: clamp(.7rem, .95vw, .9rem);
+    opacity: .75;
+    cursor: pointer;
+    transition: opacity .35s var(--ease), transform .35s var(--ease);
+    transform-origin: right center
+}
+
+.copy:hover,
+.copy:focus-visible {
+    opacity: 1;
+    transform: scale(1.05)
+}
+
+
+/* Preloader */
+#pre {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    background: var(--g1), var(--g2), #000;
+    cursor: pointer;
+    transition: opacity .8s var(--ease)
+}
+
+#pre.out {
+    opacity: 0;
+    pointer-events: none;
+    transform: none
+}
+
+.pre-art {
+    container-type: inline-size;
+    position: relative;
+    width: min(94vw, calc(94dvh*1.778));
+    aspect-ratio: 1024.5/576
+}
+
+.pre-art svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%
+}
+
+.cat-svg {
+    width: 82% !important;
+    height: 82% !important;
+    inset: 9% auto auto 9% !important;
+    opacity: 0;
+    transform: translateY(-7%) scale(.96);
+    transform-origin: center
+}
+
+.pre-text {
+    position: absolute;
+    left: 46%;
+    top: 78%;
+    font-size: 3.2cqw;
+    font-weight: 300;
+    letter-spacing: .3em;
+    color: #5e0000;
+    white-space: nowrap;
+    line-height: 1.35
+}
+
+.pre-text-mask {
+    height: 1.35em;
+    overflow: hidden
+}
+
+.pre-text span {
+    display: block;
+    opacity: 0;
+    transform: translateY(105%)
+}
+
+#pre.run .cat-svg {
+    animation: catin 1.1s var(--ease) .1s forwards
+}
+
+#pre.run .pre-text span {
+    animation: masked-text-reveal .65s var(--ease) .12s forwards
+}
+
+@keyframes catin {
+    to {
+        opacity: 1;
+        transform: translateY(-7%) scale(.96)
+    }
+}
+
+@keyframes masked-text-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(105%)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+.frame {
+    transition: opacity .8s var(--ease)
+}
+
+body.loading .frame {
+    opacity: 0;
+    pointer-events: none
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 1px solid #fff;
+    outline-offset: 4px
+}
+
+@media (max-width:760px) {
+    .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: clamp(18px, 4vh, 32px);
+        padding-top: clamp(16px, 3vh, 28px)
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px clamp(14px, 5vw, 26px);
+        padding-left: 0
+    }
+
+    nav a {
+        font-size: 1rem
+    }
+
+    #home p {
+        width: 100%;
+        font-size: clamp(.78rem, 3.3vw, .95rem)
+    }
+
+    #informacoes {
+        padding: clamp(110px, 24vh, 190px) 0 0 clamp(20px, 18vw, 120px)
+    }
+
+    .info .cross-icon,
+    .info {
+        --s: 26px
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .frame::before {
+        animation: none
+    }
+
+    #pre.run .cat-svg,
+    #pre.run .pre-text span {
+        animation-duration: .01s;
+        animation-delay: 0s
+    }
+}
